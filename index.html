@@ -876,42 +876,46 @@
     updateCounter();
     setInterval(updateCounter, 1000);
 
+    // =========================================
+    // ألبوم الـ 12 شهر — عدّل الصور والجمل هنا
+    // =========================================
     const MONTHS_ALBUM = [
-      { month: "يناير", fileBase: "photo 1", quote: "بداية السنة كانت أحلى لأن أول صورة في ذاكرتي هي ضحكتك." },
-      { month: "فبراير", fileBase: "photo 2", quote: "في عز البرد، وجودك لوحده كفاية يكون دفا لقلبي." },
-      { month: "مارس", fileBase: "photo 3", quote: "الربيع الحقيقي مش في الجو، الربيع في اليوم اللي بشوفك فيه." },
-      { month: "أبريل", fileBase: "photo 4", quote: "معاكِ حتى التفاصيل الصغيرة بتتحول لذكرى ما تتنسيش." },
-      { month: "مايو", fileBase: "photo 5", quote: "أجمل حاجة اتعلمتها السنة دي إن الأمان ليه اسم واحد." },
-      { month: "يونيو", fileBase: "photo 6", quote: "شمس الصيف تروح وتيجي، وإنتِ النور الثابت في أيامي." },
-      { month: "يوليو", fileBase: "photo 7", quote: "كل خطوة في طريقي بتخف أول ما أفتكر إنك في ضهري." },
-      { month: "أغسطس", fileBase: "photo 8", quote: "لو الأيام كلها تتعاد، أختار اللحظة دي ألف مرة." },
-      { month: "سبتمبر", fileBase: "photo 9", quote: "بين كل الزحمة دي، صوتك هو المكان الوحيد اللي برتاح فيه." },
-      { month: "أكتوبر", fileBase: "photo 10", quote: "كبرت أحلامي من يوم ما بقيتي جزء من كل خطوة بعملها." },
-      { month: "نوفمبر", fileBase: "photo 11", quote: "شكراً إنك دايماً بتعرفي ترجعيلي ابتسامتي حتى في أصعب يوم." },
-      { month: "ديسمبر", fileBase: "photo 12", quote: "قفلنا السنة بحب، وداخلين 2027 وإحنا أقوى وأقرب لبعض." }
+      { month: "يناير",   img: "photo1.jpg",  quote: "بداية السنة كانت أحلى لأن أول صورة في ذاكرتي هي ضحكتك." },
+      { month: "فبراير",  img: "photo2.jpg",  quote: "في عز البرد، وجودك لوحده كفاية يكون دفا لقلبي." },
+      { month: "مارس",    img: "photo3.jpg",  quote: "الربيع الحقيقي مش في الجو، الربيع في اليوم اللي بشوفك فيه." },
+      { month: "أبريل",   img: "photo4.jpg",  quote: "معاكِ حتى التفاصيل الصغيرة بتتحول لذكرى ما تتنسيش." },
+      { month: "مايو",    img: "photo5.jpg",  quote: "أجمل حاجة اتعلمتها السنة دي إن الأمان ليه اسم واحد." },
+      { month: "يونيو",   img: "photo6.jpg",  quote: "شمس الصيف تروح وتيجي، وإنتِ النور الثابت في أيامي." },
+      { month: "يوليو",   img: "photo7.jpg",  quote: "كل خطوة في طريقي بتخف أول ما أفتكر إنك في ضهري." },
+      { month: "أغسطس",  img: "photo8.jpg",  quote: "لو الأيام كلها تتعاد، أختار اللحظة دي ألف مرة." },
+      { month: "سبتمبر",  img: "photo9.jpg",  quote: "بين كل الزحمة دي، صوتك هو المكان الوحيد اللي برتاح فيه." },
+      { month: "أكتوبر",  img: "photo10.jpg", quote: "كبرت أحلامي من يوم ما بقيتي جزء من كل خطوة بعملها." },
+      { month: "نوفمبر",  img: "photo11.jpg", quote: "شكراً إنك دايماً بتعرفي ترجعيلي ابتسامتي حتى في أصعب يوم." },
+      { month: "ديسمبر",  img: "photo12.jpg", quote: "قفلنا السنة بحب، وداخلين 2027 وإحنا أقوى وأقرب لبعض." }
     ];
 
-    function buildCandidateUrls(fileBase, index) {
+    function buildCandidateUrls(item, index) {
       const n = index + 1;
-      const bases = [`photo${n}`, `photo_${n}`, `photo-${n}`, fileBase];
+      const bases = [`photo${n}`, `photo ${n}`, `photo_${n}`, `photo-${n}`];
       const exts = [".jpg", ".jpeg", ".png", ".webp"];
-      const urls = [];
+      const urls = [item.img];
       for (const b of bases) {
         for (const ext of exts) {
-          urls.push(encodeURI(`${b}${ext}`));
+          const u = encodeURI(`${b}${ext}`);
+          if (!urls.includes(u)) urls.push(u);
         }
       }
       return urls;
     }
 
     function createFallbackSvg(month, index) {
-      const num = String(index + 1).padStart(2, "0");
-      const svg = `<svg xmlns='http://www.w3.org/2000/svg' width='800' height='1000'><rect width='100%' height='100%' fill='#111733'/><text x='50%' y='45%' fill='#f5c96b' font-size='44' text-anchor='middle' font-family='sans-serif'>${month}</text><text x='50%' y='54%' fill='#aeb6d4' font-size='26' text-anchor='middle' font-family='sans-serif'>ارفع photo ${num}</text></svg>`;
+      const num = index + 1;
+      const svg = `<svg xmlns='http://www.w3.org/2000/svg' width='800' height='1000'><rect width='100%' height='100%' fill='#111733'/><text x='50%' y='45%' fill='#f5c96b' font-size='44' text-anchor='middle' font-family='sans-serif'>${month}</text><text x='50%' y='54%' fill='#aeb6d4' font-size='26' text-anchor='middle' font-family='sans-serif'>ارفع photo${num}.jpg</text></svg>`;
       return "data:image/svg+xml;utf8," + encodeURIComponent(svg);
     }
 
     function attachAutoImageLoader(imgEl, item, index) {
-      const candidates = buildCandidateUrls(item.fileBase, index);
+      const candidates = buildCandidateUrls(item, index);
       let attempt = 0;
       function tryNext() {
         if (attempt < candidates.length) {
