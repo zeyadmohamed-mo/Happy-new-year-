@@ -198,9 +198,17 @@
       <div class="message-box">مع بداية سنة 2027، حبيت أقولك شكرًا على كل ضحكة وكل لحظة حلوة جمعناها سوا.</div>
     </section>
 
-    <!-- ألبوم الـ 12 شهر: كل شهر له سطر HTML صريح -->
+    <!-- ألبوم الـ 12 شهر: كل شهر له سطر HTML صريح + معاينة فورية -->
     <section class="card" id="monthsAlbum">
       <h2 class="section-title">ذكرياتنا في 12 شهر 📸</h2>
+
+      <div style="text-align:center; margin-bottom:10px;">
+        <label class="btn-small" style="display:inline-block; cursor:pointer;">
+          معاينة صور من جهازي
+          <input type="file" id="localPhotosInput" accept="image/*" multiple hidden>
+        </label>
+      </div>
+
       <div class="album-header-row">
         <span class="month-badge" id="albumMonthBadge">يناير</span>
         <span class="album-counter" id="albumCounter">01 / 12</span>
@@ -209,17 +217,17 @@
       <div class="swipe-viewport" id="swipeViewport">
         <div class="swipe-track" id="swipeTrack">
           <div class="slide" data-month="يناير" data-quote="بداية السنة كانت أحلى لأن أول صورة في ذاكرتي هي ضحكتك."><img src="photo1.jpg" alt="يناير"></div>
-          <div class="slide" data-month="فبراير" data-quote="في عز البرد، وجودك لوحده كفاية يكون دفا لقلبي."><img src="photo 2.jpg" alt="فبراير"></div>
-          <div class="slide" data-month="مارس" data-quote="الربيع الحقيقي مش في الجو، الربيع في اليوم اللي بشوفك فيه."><img src="photo 3.jpg" alt="مارس"></div>
-          <div class="slide" data-month="أبريل" data-quote="معاكِ حتى التفاصيل الصغيرة بتتحول لذكرى ما تتنسيش."><img src="photo 4.jpg" alt="أبريل"></div>
-          <div class="slide" data-month="مايو" data-quote="أجمل حاجة اتعلمتها السنة دي إن الأمان ليه اسم واحد."><img src="photo 5.jpg" alt="مايو"></div>
-          <div class="slide" data-month="يونيو" data-quote="شمس الصيف تروح وتيجي، وإنتِ النور الثابت في أيامي."><img src="photo 6.jpg" alt="يونيو"></div>
-          <div class="slide" data-month="يوليو" data-quote="كل خطوة في طريقي بتخف أول ما أفتكر إنك في ضهري."><img src="photo 7.jpg" alt="يوليو"></div>
-          <div class="slide" data-month="أغسطس" data-quote="لو الأيام كلها تتعاد، أختار اللحظة دي ألف مرة."><img src="photo 8.jpg" alt="أغسطس"></div>
-          <div class="slide" data-month="سبتمبر" data-quote="بين كل الزحمة دي، صوتك هو المكان الوحيد اللي برتاح فيه."><img src="photo 9.jpg" alt="سبتمبر"></div>
-          <div class="slide" data-month="أكتوبر" data-quote="كبرت أحلامي من يوم ما بقيتي جزء من كل خطوة بعملها."><img src="photo 10.jpg" alt="أكتوبر"></div>
-          <div class="slide" data-month="نوفمبر" data-quote="شكراً إنك دايماً بتعرفي ترجعيلي ابتسامتي حتى في أصعب يوم."><img src="photo 11.jpg" alt="نوفمبر"></div>
-          <div class="slide" data-month="ديسمبر" data-quote="قفلنا السنة بحب، وداخلين 2027 وإحنا أقوى وأقرب لبعض."><img src="photo 12.jpg" alt="ديسمبر"></div>
+          <div class="slide" data-month="فبراير" data-quote="في عز البرد، وجودك لوحده كفاية يكون دفا لقلبي."><img src="photo2.jpg" alt="فبراير"></div>
+          <div class="slide" data-month="مارس" data-quote="الربيع الحقيقي مش في الجو، الربيع في اليوم اللي بشوفك فيه."><img src="photo3.jpg" alt="مارس"></div>
+          <div class="slide" data-month="أبريل" data-quote="معاكِ حتى التفاصيل الصغيرة بتتحول لذكرى ما تتنسيش."><img src="photo4.jpg" alt="أبريل"></div>
+          <div class="slide" data-month="مايو" data-quote="أجمل حاجة اتعلمتها السنة دي إن الأمان ليه اسم واحد."><img src="photo5.jpg" alt="مايو"></div>
+          <div class="slide" data-month="يونيو" data-quote="شمس الصيف تروح وتيجي، وإنتِ النور الثابت في أيامي."><img src="photo6.jpg" alt="يونيو"></div>
+          <div class="slide" data-month="يوليو" data-quote="كل خطوة في طريقي بتخف أول ما أفتكر إنك في ضهري."><img src="photo7.jpg" alt="يوليو"></div>
+          <div class="slide" data-month="أغسطس" data-quote="لو الأيام كلها تتعاد، أختار اللحظة دي ألف مرة."><img src="photo8.jpg" alt="أغسطس"></div>
+          <div class="slide" data-month="سبتمبر" data-quote="بين كل الزحمة دي، صوتك هو المكان الوحيد اللي برتاح فيه."><img src="photo9.jpg" alt="سبتمبر"></div>
+          <div class="slide" data-month="أكتوبر" data-quote="كبرت أحلامي من يوم ما بقيتي جزء من كل خطوة بعملها."><img src="photo10.jpg" alt="أكتوبر"></div>
+          <div class="slide" data-month="نوفمبر" data-quote="شكراً إنك دايماً بتعرفي ترجعيلي ابتسامتي حتى في أصعب يوم."><img src="photo11.jpg" alt="نوفمبر"></div>
+          <div class="slide" data-month="ديسمبر" data-quote="قفلنا السنة بحب، وداخلين 2027 وإحنا أقوى وأقرب لبعض."><img src="photo12.jpg" alt="ديسمبر"></div>
         </div>
         <button type="button" class="nav-arrow prev" id="prevSlide" aria-label="الشهر السابق">›</button>
         <button type="button" class="nav-arrow next" id="nextSlide" aria-label="الشهر التالي">‹</button>
@@ -320,7 +328,6 @@
     }
     updateCounter(); setInterval(updateCounter, 1000);
 
-    // تشغيل fallback للصور المكتوبة في الـ HTML لكل شهر
     const swipeTrack = document.getElementById("swipeTrack"), swipeViewport = document.getElementById("swipeViewport");
     const slides = Array.from(swipeTrack.querySelectorAll(".slide"));
     const albumDots = document.getElementById("albumDots"), albumMonthBadge = document.getElementById("albumMonthBadge");
@@ -328,14 +335,65 @@
     const loveQuoteMonth = document.getElementById("loveQuoteMonth"), loveQuoteText = document.getElementById("loveQuoteText");
 
     slides.forEach((slide, idx) => {
-      const img = slide.querySelector("img"), n = idx + 1, month = slide.dataset.month;
-      const candidates = [`photo${n}.jpg`, `photo${n}.jpeg`, `photo${n}.png`, `photo${n}.webp`, `photo ${n}.jpg`, `photo ${n}.png`];
+      const img = slide.querySelector("img");
+      const n = idx + 1;
+      const month = slide.dataset.month;
+      const exts = ["jpg", "jpeg", "png", "webp", "JPG", "PNG"];
+      const bases = [`photo${n}`, `photo ${n}`, `photo_${n}`, `photo-${n}`];
+      const tries = [];
+
+      for (const b of bases) {
+        for (const ext of exts) {
+          tries.push(`${b}.${ext}`);
+        }
+      }
+
       let i = 0;
-      img.onerror = () => {
-        if (i < candidates.length) img.src = encodeURI(candidates[i++]);
-        else { img.onerror = null; img.src = "data:image/svg+xml;utf8," + encodeURIComponent(`<svg xmlns='http://www.w3.org/2000/svg' width='800' height='1000'><rect width='100%' height='100%' fill='#111733'/><text x='50%' y='45%' fill='#f5c96b' font-size='44' text-anchor='middle' font-family='sans-serif'>${month}</text><text x='50%' y='54%' fill='#aeb6d4' font-size='26' text-anchor='middle' font-family='sans-serif'>ارفع photo${n}.jpg</text></svg>`); }
-      };
+      img.dataset.tried = "0";
+
+      function nextTry() {
+        if (i < tries.length) {
+          const candidate = tries[i++];
+          img.src = encodeURI(candidate);
+        } else {
+          img.removeEventListener("error", nextTry);
+          slide.style.display = "flex";
+          slide.style.alignItems = "center";
+          slide.style.justifyContent = "center";
+          slide.innerHTML = `
+            <div style="text-align:center; padding:20px; color:#ffe7a8;">
+              <div style="font-size:20px; font-weight:800; margin-bottom:6px;">${month}</div>
+              <div style="font-size:13px; color:#aeb6d4;">لم يتم العثور على photo${n}.jpg بجانب index.html</div>
+            </div>
+          `;
+        }
+      }
+
+      function onLoadSuccess() {
+        img.removeEventListener("error", nextTry);
+        img.removeEventListener("load", onLoadSuccess);
+      }
+
+      img.addEventListener("error", nextTry);
+      img.addEventListener("load", onLoadSuccess);
     });
+
+    const localInput = document.getElementById("localPhotosInput");
+    if (localInput) {
+      localInput.addEventListener("change", (e) => {
+        const files = Array.from(e.target.files || []).slice(0, 12);
+        files.forEach((file, idx) => {
+          const url = URL.createObjectURL(file);
+          const slide = slides[idx];
+          if (!slide) return;
+          slide.style.display = "";
+          slide.style.alignItems = "";
+          slide.style.justifyContent = "";
+          slide.innerHTML = `<img src="${url}" alt="${slide.dataset.month}">`;
+        });
+        renderAlbumState(false);
+      });
+    }
 
     let currentSlide = 0, dragStartX = 0, dragDeltaX = 0, isDragging = false;
     albumDots.innerHTML = slides.map((s, i) => `<button type="button" class="album-dot ${i === 0 ? "active" : ""}" data-idx="${i}" aria-label="${s.dataset.month}"></button>`).join("");
