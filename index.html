@@ -42,7 +42,6 @@
       backdrop-filter: blur(8px); cursor: pointer;
     }
 
-    /* شاشة القفل الذكية بالتاريخ */
     .lock-screen {
       position: fixed; inset: 0; z-index: 30;
       display: flex; flex-direction: column; align-items: center; justify-content: center;
@@ -133,29 +132,51 @@
 
     .message-box { max-height: 260px; overflow-y: auto; line-height: 2; font-size: 15px; color: #eef1ff; padding-left: 6px; white-space: pre-line; }
 
-    .album-header-row { display: flex; align-items: center; justify-content: space-between; gap: 8px; margin-bottom: 12px; }
-    .month-badge { background: rgba(245,201,107,0.14); border: 1px solid var(--border); color: var(--gold-soft); font-size: 12px; font-weight: 700; padding: 4px 12px; border-radius: 999px; }
-    .album-counter { font-size: 12px; color: var(--muted); direction: ltr; }
-
-    .swipe-viewport { position: relative; width: 100%; overflow: hidden; border-radius: 18px; border: 1px solid rgba(255,255,255,0.12); background: rgba(6,9,22,0.85); touch-action: pan-y; }
-    .swipe-track { display: flex; transition: transform 0.42s cubic-bezier(0.22,1,0.36,1); will-change: transform; }
-    .swipe-track.dragging { transition: none; }
-    .slide { min-width: 100%; position: relative; aspect-ratio: 4 / 5; overflow: hidden; display: flex; align-items: center; justify-content: center; }
-    .slide img { width: 100%; height: 100%; object-fit: cover; display: block; user-select: none; -webkit-user-drag: none; }
-    .slide::after { content: ""; position: absolute; inset: 0; background: linear-gradient(to top, rgba(5,7,18,0.82) 0%, rgba(5,7,18,0.08) 55%, transparent 100%); pointer-events: none; }
-
-    .nav-arrow { position: absolute; top: 50%; transform: translateY(-50%); z-index: 4; width: 34px; height: 34px; border-radius: 50%; border: 1px solid var(--border); background: rgba(9,12,28,0.72); color: var(--gold-soft); font-size: 16px; cursor: pointer; }
-    .nav-arrow.prev { right: 10px; }
-    .nav-arrow.next { left: 10px; }
-
-    .love-quote-box { margin-top: 14px; padding: 14px 16px; border-radius: 16px; background: rgba(255,107,157,0.09); border: 1px solid rgba(255,107,157,0.28); text-align: center; min-height: 70px; display: flex; flex-direction: column; justify-content: center; gap: 4px; transition: 0.25s; }
-    .love-quote-box.changing { opacity: 0; transform: translateY(6px); }
+    /* الصور تحت بعض بنفس الفكرة والكتابة */
+    .months-stack { display: flex; flex-direction: column; gap: 22px; }
+    .month-entry {
+      border-radius: 18px;
+      border: 1px solid rgba(255,255,255,0.12);
+      background: rgba(6,9,22,0.78);
+      overflow: hidden;
+    }
+    .month-entry-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 10px 14px;
+      background: rgba(245,201,107,0.08);
+      border-bottom: 1px solid rgba(255,255,255,0.08);
+    }
+    .month-badge {
+      background: rgba(245,201,107,0.14); border: 1px solid var(--border);
+      color: var(--gold-soft); font-size: 12px; font-weight: 700;
+      padding: 3px 12px; border-radius: 999px;
+    }
+    .month-num { font-size: 12px; color: var(--muted); direction: ltr; }
+    .month-photo-wrap {
+      width: 100%;
+      aspect-ratio: 4 / 5;
+      overflow: hidden;
+      background: #0b0f22;
+    }
+    .month-photo-wrap img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+    }
+    .love-quote-box {
+      padding: 14px 16px;
+      background: rgba(255,107,157,0.09);
+      border-top: 1px solid rgba(255,107,157,0.25);
+      text-align: center;
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+    }
     .love-quote-month { font-size: 11px; color: var(--gold); font-weight: 700; }
     .love-quote-text { font-size: 14px; line-height: 1.75; color: #fff3f8; font-weight: 600; }
-
-    .album-dots { display: flex; justify-content: center; gap: 6px; margin-top: 12px; flex-wrap: wrap; direction: ltr; }
-    .album-dot { width: 8px; height: 8px; border-radius: 50%; border: none; background: rgba(255,255,255,0.25); cursor: pointer; transition: 0.25s; }
-    .album-dot.active { width: 22px; border-radius: 999px; background: linear-gradient(90deg, var(--gold), var(--pink)); }
 
     .game-desc { text-align: center; font-size: 13px; color: var(--muted); margin-bottom: 12px; }
     #heartCanvas { width: 100%; height: 290px; display: block; border-radius: 16px; background: radial-gradient(circle at center, rgba(255,107,157,0.08), rgba(4,6,16,0.8)); border: 1px solid rgba(255,255,255,0.08); touch-action: none; }
@@ -186,7 +207,6 @@
   <canvas id="fwCanvas"></canvas>
   <button id="audioFab" class="audio-fab" title="تشغيل/كتم الصوت">🔊</button>
 
-  <!-- شاشة القفل: تاريخ الاعتراف بدون أي تلميحات -->
   <div id="lockScreen" class="lock-screen">
     <div class="lock-badge">01 Jan 2027 ✨</div>
     <h2 class="lock-title">تاريخ اعترافي بحبي ليكي</h2>
@@ -230,46 +250,90 @@
       <div class="message-box">من يوم 26 أكتوبر 2025 وحياتي بقى ليها معنى مختلف، ومع بداية 2027 بتمنالك سنين كلها نور وفرحة ونجاح وإحنا سوا.</div>
     </section>
 
-    <!-- ألبوم 12 شهر: تحميل مباشر بدون fetch أو دوال فحص + معاينة فورية -->
-    <section class="card" id="monthsAlbum">
+    <!-- صور الـ 12 شهر تحت بعض بنفس الفكرة والكتابة -->
+    <section class="card" id="monthsList">
       <h2 class="section-title">ذكرياتنا في 12 شهر 📸</h2>
 
-      <div style="text-align:center; margin-bottom:10px;">
+      <div style="text-align:center; margin-bottom:14px;">
         <label class="btn-small" style="display:inline-block; cursor:pointer;">
           معاينة صور من جهازي
           <input type="file" id="localPhotosInput" accept="image/*" multiple hidden>
         </label>
       </div>
 
-      <div class="album-header-row">
-        <span class="month-badge" id="albumMonthBadge">يناير</span>
-        <span class="album-counter" id="albumCounter">01 / 12</span>
-      </div>
+      <div class="months-stack">
+        <article class="month-entry">
+          <div class="month-entry-top"><span class="month-badge">يناير</span><span class="month-num">01 / 12</span></div>
+          <div class="month-photo-wrap"><img src="Photo 1.jpg" alt="يناير"></div>
+          <div class="love-quote-box"><span class="love-quote-month">رسالة يناير</span><p class="love-quote-text">بداية السنة كانت أحلى لأن أول صورة في ذاكرتي هي ضحكتك.</p></div>
+        </article>
 
-      <div class="swipe-viewport" id="swipeViewport">
-        <div class="swipe-track" id="swipeTrack">
-          <div class="slide" data-month="يناير" data-quote="بداية السنة كانت أحلى لأن أول صورة في ذاكرتي هي ضحكتك."><img src="photo 1.jpg" alt="يناير"></div>
-          <div class="slide" data-month="فبراير" data-quote="في عز البرد، وجودك لوحده كفاية يكون دفا لقلبي."><img src="photo 2.jpg" alt="فبراير"></div>
-          <div class="slide" data-month="مارس" data-quote="الربيع الحقيقي مش في الجو، الربيع في اليوم اللي بشوفك فيه."><img src="photo 3.jpg" alt="مارس"></div>
-          <div class="slide" data-month="أبريل" data-quote="معاكِ حتى التفاصيل الصغيرة بتتحول لذكرى ما تتنسيش."><img src="photo 4.jpg" alt="أبريل"></div>
-          <div class="slide" data-month="مايو" data-quote="أجمل حاجة اتعلمتها السنة دي إن الأمان ليه اسم واحد."><img src="Photo 5.jpg" alt="مايو"></div>
-          <div class="slide" data-month="يونيو" data-quote="شمس الصيف تروح وتيجي، وإنتِ النور الثابت في أيامي."><img src="Photo 6.jpg" alt="يونيو"></div>
-          <div class="slide" data-month="يوليو" data-quote="كل خطوة في طريقي بتخف أول ما أفتكر إنك في ضهري."><img src="Photo 7.jpg" alt="يوليو"></div>
-          <div class="slide" data-month="أغسطس" data-quote="لو الأيام كلها تتعاد، أختار اللحظة دي ألف مرة."><img src="Photo 8.jpg" alt="أغسطس"></div>
-          <div class="slide" data-month="سبتمبر" data-quote="بين كل الزحمة دي، صوتك هو المكان الوحيد اللي برتاح فيه."><img src="Photo 9.jpg" alt="سبتمبر"></div>
-          <div class="slide" data-month="أكتوبر" data-quote="أكتوبر ليه مكانة خاصة في قلبي من يوم ما اعترفتلك بحبي."><img src="Photo 10.jpg" alt="أكتوبر"></div>
-          <div class="slide" data-month="نوفمبر" data-quote="شكراً إنك دايماً بتعرفي ترجعيلي ابتسامتي حتى في أصعب يوم."><img src="Photo 11.jpg" alt="نوفمبر"></div>
-          <div class="slide" data-month="ديسمبر" data-quote="قفلنا السنة بحب، وداخلين 2027 وإحنا أقوى وأقرب لبعض."><img src="Photo 12.jpg" alt="ديسمبر"></div>
-        </div>
-        <button type="button" class="nav-arrow prev" id="prevSlide" aria-label="الشهر السابق">›</button>
-        <button type="button" class="nav-arrow next" id="nextSlide" aria-label="الشهر التالي">‹</button>
-      </div>
+        <article class="month-entry">
+          <div class="month-entry-top"><span class="month-badge">فبراير</span><span class="month-num">02 / 12</span></div>
+          <div class="month-photo-wrap"><img src="Photo 2.jpg" alt="فبراير"></div>
+          <div class="love-quote-box"><span class="love-quote-month">رسالة فبراير</span><p class="love-quote-text">في عز البرد، وجودك لوحده كفاية يكون دفا لقلبي.</p></div>
+        </article>
 
-      <div class="love-quote-box" id="loveQuoteBox">
-        <span class="love-quote-month" id="loveQuoteMonth">رسالة يناير</span>
-        <p class="love-quote-text" id="loveQuoteText"></p>
+        <article class="month-entry">
+          <div class="month-entry-top"><span class="month-badge">مارس</span><span class="month-num">03 / 12</span></div>
+          <div class="month-photo-wrap"><img src="Photo 3.jpg" alt="مارس"></div>
+          <div class="love-quote-box"><span class="love-quote-month">رسالة مارس</span><p class="love-quote-text">الربيع الحقيقي مش في الجو، الربيع في اليوم اللي بشوفك فيه.</p></div>
+        </article>
+
+        <article class="month-entry">
+          <div class="month-entry-top"><span class="month-badge">أبريل</span><span class="month-num">04 / 12</span></div>
+          <div class="month-photo-wrap"><img src="Photo 4.jpg" alt="أبريل"></div>
+          <div class="love-quote-box"><span class="love-quote-month">رسالة أبريل</span><p class="love-quote-text">معاكِ حتى التفاصيل الصغيرة بتتحول لذكرى ما تتنسيش.</p></div>
+        </article>
+
+        <article class="month-entry">
+          <div class="month-entry-top"><span class="month-badge">مايو</span><span class="month-num">05 / 12</span></div>
+          <div class="month-photo-wrap"><img src="Photo 5.jpg" alt="مايو"></div>
+          <div class="love-quote-box"><span class="love-quote-month">رسالة مايو</span><p class="love-quote-text">أجمل حاجة اتعلمتها السنة دي إن الأمان ليه اسم واحد.</p></div>
+        </article>
+
+        <article class="month-entry">
+          <div class="month-entry-top"><span class="month-badge">يونيو</span><span class="month-num">06 / 12</span></div>
+          <div class="month-photo-wrap"><img src="Photo 6.jpg" alt="يونيو"></div>
+          <div class="love-quote-box"><span class="love-quote-month">رسالة يونيو</span><p class="love-quote-text">شمس الصيف تروح وتيجي، وإنتِ النور الثابت في أيامي.</p></div>
+        </article>
+
+        <article class="month-entry">
+          <div class="month-entry-top"><span class="month-badge">يوليو</span><span class="month-num">07 / 12</span></div>
+          <div class="month-photo-wrap"><img src="Photo 7.jpg" alt="يوليو"></div>
+          <div class="love-quote-box"><span class="love-quote-month">رسالة يوليو</span><p class="love-quote-text">كل خطوة في طريقي بتخف أول ما أفتكر إنك في ضهري.</p></div>
+        </article>
+
+        <article class="month-entry">
+          <div class="month-entry-top"><span class="month-badge">أغسطس</span><span class="month-num">08 / 12</span></div>
+          <div class="month-photo-wrap"><img src="Photo 8.jpg" alt="أغسطس"></div>
+          <div class="love-quote-box"><span class="love-quote-month">رسالة أغسطس</span><p class="love-quote-text">لو الأيام كلها تتعاد، أختار اللحظة دي ألف مرة.</p></div>
+        </article>
+
+        <article class="month-entry">
+          <div class="month-entry-top"><span class="month-badge">سبتمبر</span><span class="month-num">09 / 12</span></div>
+          <div class="month-photo-wrap"><img src="Photo 9.jpg" alt="سبتمبر"></div>
+          <div class="love-quote-box"><span class="love-quote-month">رسالة سبتمبر</span><p class="love-quote-text">بين كل الزحمة دي، صوتك هو المكان الوحيد اللي برتاح فيه.</p></div>
+        </article>
+
+        <article class="month-entry">
+          <div class="month-entry-top"><span class="month-badge">أكتوبر</span><span class="month-num">10 / 12</span></div>
+          <div class="month-photo-wrap"><img src="Photo 10.jpg" alt="أكتوبر"></div>
+          <div class="love-quote-box"><span class="love-quote-month">رسالة أكتوبر</span><p class="love-quote-text">أكتوبر ليه مكانة خاصة في قلبي من يوم ما اعترفتلك بحبي.</p></div>
+        </article>
+
+        <article class="month-entry">
+          <div class="month-entry-top"><span class="month-badge">نوفمبر</span><span class="month-num">11 / 12</span></div>
+          <div class="month-photo-wrap"><img src="Photo 11.jpg" alt="نوفمبر"></div>
+          <div class="love-quote-box"><span class="love-quote-month">رسالة نوفمبر</span><p class="love-quote-text">شكراً إنك دايماً بتعرفي ترجعيلي ابتسامتي حتى في أصعب يوم.</p></div>
+        </article>
+
+        <article class="month-entry">
+          <div class="month-entry-top"><span class="month-badge">ديسمبر</span><span class="month-num">12 / 12</span></div>
+          <div class="month-photo-wrap"><img src="Photo 12.jpg" alt="ديسمبر"></div>
+          <div class="love-quote-box"><span class="love-quote-month">رسالة ديسمبر</span><p class="love-quote-text">قفلنا السنة بحب، وداخلين 2027 وإحنا أقوى وأقرب لبعض.</p></div>
+        </article>
       </div>
-      <div class="album-dots" id="albumDots"></div>
     </section>
 
     <section class="card">
@@ -326,7 +390,6 @@
         audioFab.style.display = "flex";
         triggerCelebration();
         initHeartGame();
-        renderAlbumState(false);
         bgAudio.play().then(() => setPlayingState(true)).catch(() => {});
       } else {
         passInput.classList.remove("shake");
@@ -395,69 +458,17 @@
     }
     updateCounter(); setInterval(updateCounter, 1000);
 
-    // ألبوم الصور: src مباشر بدون fetch أو محاولات استبدال
-    const swipeTrack = document.getElementById("swipeTrack"), swipeViewport = document.getElementById("swipeViewport");
-    const slides = Array.from(swipeTrack.querySelectorAll(".slide"));
-    const albumDots = document.getElementById("albumDots"), albumMonthBadge = document.getElementById("albumMonthBadge");
-    const albumCounter = document.getElementById("albumCounter"), loveQuoteBox = document.getElementById("loveQuoteBox");
-    const loveQuoteMonth = document.getElementById("loveQuoteMonth"), loveQuoteText = document.getElementById("loveQuoteText");
-
     const localInput = document.getElementById("localPhotosInput");
+    const monthImgs = Array.from(document.querySelectorAll(".month-entry img"));
     if (localInput) {
       localInput.addEventListener("change", (e) => {
         const files = Array.from(e.target.files || []).slice(0, 12);
         files.forEach((file, idx) => {
-          const slide = slides[idx];
-          if (!slide) return;
-          const img = slide.querySelector("img");
-          if (img) {
-            img.src = URL.createObjectURL(file);
-          }
+          if (monthImgs[idx]) monthImgs[idx].src = URL.createObjectURL(file);
         });
-        renderAlbumState(false);
       });
     }
 
-    let currentSlide = 0, dragStartX = 0, dragDeltaX = 0, isDragging = false;
-    albumDots.innerHTML = slides.map((s, i) => `<button type="button" class="album-dot ${i === 0 ? "active" : ""}" data-idx="${i}" aria-label="${s.dataset.month}"></button>`).join("");
-    albumDots.querySelectorAll(".album-dot").forEach(d => d.addEventListener("click", () => goToSlide(Number(d.dataset.idx))));
-
-    function renderAlbumState(animateQuote = true) {
-      const w = swipeViewport.clientWidth || 1, slide = slides[currentSlide];
-      swipeTrack.style.transform = `translate3d(${-currentSlide * w}px, 0, 0)`;
-      albumMonthBadge.textContent = slide.dataset.month;
-      albumCounter.textContent = `${String(currentSlide + 1).padStart(2, "0")} / 12`;
-      albumDots.querySelectorAll(".album-dot").forEach((d, i) => d.classList.toggle("active", i === currentSlide));
-      const setQ = () => { loveQuoteMonth.textContent = `رسالة ${slide.dataset.month}`; loveQuoteText.textContent = slide.dataset.quote; };
-      if (!animateQuote) return setQ();
-      loveQuoteBox.classList.add("changing");
-      setTimeout(() => { setQ(); loveQuoteBox.classList.remove("changing"); }, 150);
-    }
-    const goToSlide = (i) => { currentSlide = ((i % slides.length) + slides.length) % slides.length; renderAlbumState(true); };
-    document.getElementById("prevSlide").addEventListener("click", () => goToSlide(currentSlide - 1));
-    document.getElementById("nextSlide").addEventListener("click", () => goToSlide(currentSlide + 1));
-
-    swipeViewport.addEventListener("touchstart", (e) => {
-      if (e.touches.length !== 1) return;
-      isDragging = true; dragStartX = e.touches[0].clientX; dragDeltaX = 0; swipeTrack.classList.add("dragging");
-    }, { passive: true });
-    swipeViewport.addEventListener("touchmove", (e) => {
-      if (!isDragging) return;
-      dragDeltaX = e.touches[0].clientX - dragStartX;
-      swipeTrack.style.transform = `translate3d(${-currentSlide * (swipeViewport.clientWidth || 1) + dragDeltaX}px, 0, 0)`;
-    }, { passive: true });
-    swipeViewport.addEventListener("touchend", () => {
-      if (!isDragging) return;
-      isDragging = false; swipeTrack.classList.remove("dragging");
-      const t = (swipeViewport.clientWidth || 300) * 0.18;
-      if (dragDeltaX > t) goToSlide(currentSlide - 1);
-      else if (dragDeltaX < -t) goToSlide(currentSlide + 1);
-      else renderAlbumState(false);
-    });
-    window.addEventListener("resize", () => renderAlbumState(false));
-    renderAlbumState(false);
-
-    // لعبة النجوم
     const heartCanvas = document.getElementById("heartCanvas"), hCtx = heartCanvas.getContext("2d"), heartResult = document.getElementById("heartResult");
     const heartRel = [[0.5,0.3],[0.64,0.18],[0.8,0.25],[0.84,0.44],[0.72,0.63],[0.5,0.82],[0.28,0.63],[0.16,0.44],[0.2,0.25],[0.36,0.18]];
     let connected = [];
@@ -486,7 +497,6 @@
     });
     document.getElementById("resetHeart").addEventListener("click", initHeartGame);
 
-    // مشغل الأغنية
     const playBtn = document.getElementById("playBtn"), disc = document.getElementById("disc"), progressBar = document.getElementById("progressBar"), progressWrap = document.getElementById("progressWrap"), curTime = document.getElementById("curTime"), durTime = document.getElementById("durTime");
     const fmtTime = (s) => !isFinite(s) ? "0:00" : `${Math.floor(s/60)}:${String(Math.floor(s%60)).padStart(2,"0")}`;
     const setPlayingState = (p) => { playBtn.textContent = p ? "⏸" : "▶"; disc.classList.toggle("playing", p); audioFab.textContent = p ? "🔊" : "🔇"; };
