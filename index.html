@@ -10,7 +10,7 @@
   <style>
     :root {
       --bg-dark: #070914;
-      --card-bg: rgba(16, 20, 42, 0.72);
+      --card-bg: rgba(16, 20, 42, 0.74);
       --gold: #f5c96b;
       --gold-soft: #ffe7a8;
       --pink: #ff6b9d;
@@ -36,45 +36,72 @@
     .audio-fab {
       position: fixed; top: 14px; left: 14px; z-index: 50;
       width: 42px; height: 42px; border-radius: 50%;
-      border: 1px solid var(--border); background: rgba(12, 16, 36, 0.8);
+      border: 1px solid var(--border); background: rgba(12, 16, 36, 0.82);
       color: var(--gold); font-size: 18px; display: none;
       align-items: center; justify-content: center;
       backdrop-filter: blur(8px); cursor: pointer;
     }
 
+    /* شاشة القفل الذكية بالتاريخ */
     .lock-screen {
       position: fixed; inset: 0; z-index: 30;
       display: flex; flex-direction: column; align-items: center; justify-content: center;
       padding: 24px;
-      background: radial-gradient(circle at center, rgba(22, 28, 60, 0.92) 0%, rgba(5, 7, 18, 0.98) 100%);
+      background: radial-gradient(circle at center, rgba(22, 28, 60, 0.94) 0%, rgba(5, 7, 18, 0.99) 100%);
       transition: opacity 0.8s ease, visibility 0.8s ease;
     }
     .lock-screen.hidden { opacity: 0; visibility: hidden; pointer-events: none; }
 
     .lock-badge {
       font-size: 13px; color: var(--gold-soft); border: 1px solid var(--border);
-      padding: 4px 14px; border-radius: 999px; margin-bottom: 14px;
+      padding: 5px 16px; border-radius: 999px; margin-bottom: 14px;
       background: rgba(245, 201, 107, 0.08);
     }
-    .lock-title { font-size: 24px; font-weight: 800; margin-bottom: 6px; text-align: center; }
-    .lock-sub { font-size: 13px; color: var(--muted); margin-bottom: 22px; text-align: center; }
+    .lock-title { font-size: 23px; font-weight: 800; margin-bottom: 8px; text-align: center; }
+    .lock-sub {
+      font-size: 14px; color: var(--gold-soft); margin-bottom: 22px; text-align: center;
+      max-width: 340px; line-height: 1.7;
+    }
 
-    .pin-dots { display: flex; gap: 14px; margin-bottom: 26px; direction: ltr; }
-    .pin-dot { width: 15px; height: 15px; border-radius: 50%; border: 2px solid var(--gold); transition: 0.2s; }
-    .pin-dot.filled { background: var(--gold); transform: scale(1.15); box-shadow: 0 0 12px var(--gold); }
-    .pin-dots.shake { animation: shake 0.35s ease; }
+    .date-box {
+      width: 100%; max-width: 320px;
+      display: flex; flex-direction: column; gap: 12px;
+      direction: ltr;
+    }
+    .date-input {
+      width: 100%;
+      padding: 14px 18px;
+      border-radius: 16px;
+      border: 1px solid var(--border);
+      background: rgba(255, 255, 255, 0.07);
+      color: var(--text);
+      font-size: 20px;
+      font-weight: 700;
+      text-align: center;
+      letter-spacing: 2px;
+      outline: none;
+      transition: border-color 0.2s, box-shadow 0.2s;
+    }
+    .date-input:focus {
+      border-color: var(--gold);
+      box-shadow: 0 0 18px rgba(245, 201, 107, 0.22);
+    }
+    .date-input.shake { animation: shake 0.35s ease; border-color: var(--pink); }
     @keyframes shake { 0%,100%{transform:translateX(0)} 25%{transform:translateX(-8px)} 75%{transform:translateX(8px)} }
 
-    .keypad { display: grid; grid-template-columns: repeat(3, 72px); gap: 14px; direction: ltr; }
-    .key-btn {
-      width: 72px; height: 72px; border-radius: 50%;
-      border: 1px solid rgba(255,255,255,0.14); background: rgba(255,255,255,0.06);
-      color: var(--text); font-size: 22px; font-weight: 700; font-family: inherit; cursor: pointer;
+    .unlock-btn {
+      width: 100%;
+      padding: 13px;
+      border-radius: 16px;
+      border: none;
+      background: linear-gradient(135deg, var(--gold), var(--pink));
+      color: #090b18;
+      font-size: 16px;
+      font-weight: 800;
+      font-family: 'Cairo', sans-serif;
+      cursor: pointer;
+      box-shadow: 0 8px 24px rgba(245, 201, 107, 0.25);
     }
-    .key-btn:active { background: rgba(245,201,107,0.25); transform: scale(0.94); }
-    .key-btn.empty { visibility: hidden; pointer-events: none; }
-    .key-btn.action { font-size: 16px; color: var(--gold); }
-    .pin-hint { margin-top: 18px; font-size: 12px; color: var(--muted); min-height: 18px; }
 
     .main-content {
       position: relative; z-index: 5; max-width: 480px; margin: 0 auto;
@@ -113,7 +140,7 @@
     .swipe-viewport { position: relative; width: 100%; overflow: hidden; border-radius: 18px; border: 1px solid rgba(255,255,255,0.12); background: rgba(6,9,22,0.85); touch-action: pan-y; }
     .swipe-track { display: flex; transition: transform 0.42s cubic-bezier(0.22,1,0.36,1); will-change: transform; }
     .swipe-track.dragging { transition: none; }
-    .slide { min-width: 100%; position: relative; aspect-ratio: 4 / 5; overflow: hidden; }
+    .slide { min-width: 100%; position: relative; aspect-ratio: 4 / 5; overflow: hidden; display: flex; align-items: center; justify-content: center; }
     .slide img { width: 100%; height: 100%; object-fit: cover; display: block; user-select: none; -webkit-user-drag: none; }
     .slide::after { content: ""; position: absolute; inset: 0; background: linear-gradient(to top, rgba(5,7,18,0.82) 0%, rgba(5,7,18,0.08) 55%, transparent 100%); pointer-events: none; }
 
@@ -159,20 +186,25 @@
   <canvas id="fwCanvas"></canvas>
   <button id="audioFab" class="audio-fab" title="تشغيل/كتم الصوت">🔊</button>
 
+  <!-- شاشة القفل: تاريخ الاعتراف بدون أي تلميحات -->
   <div id="lockScreen" class="lock-screen">
     <div class="lock-badge">01 Jan 2027 ✨</div>
-    <h2 class="lock-title">أدخل الرقم السري</h2>
-    <p class="lock-sub">مفاجأة صغيرة مستنياك جوّا</p>
-    <div id="pinDots" class="pin-dots">
-      <div class="pin-dot"></div><div class="pin-dot"></div><div class="pin-dot"></div><div class="pin-dot"></div>
+    <h2 class="lock-title">تاريخ اعترافي بحبي ليكي</h2>
+    <p class="lock-sub">اكتبي اليوم اللي بدأت فيه حكايتنا بوضوح</p>
+
+    <div class="date-box">
+      <input
+        id="passInput"
+        class="date-input"
+        type="text"
+        inputmode="numeric"
+        maxlength="10"
+        placeholder="DD/MM/YYYY"
+        autocomplete="off"
+        spellcheck="false"
+      />
+      <button id="unlockBtn" class="unlock-btn" type="button">فتح المفاجأة</button>
     </div>
-    <div class="keypad">
-      <button class="key-btn" data-num="1">1</button><button class="key-btn" data-num="2">2</button><button class="key-btn" data-num="3">3</button>
-      <button class="key-btn" data-num="4">4</button><button class="key-btn" data-num="5">5</button><button class="key-btn" data-num="6">6</button>
-      <button class="key-btn" data-num="7">7</button><button class="key-btn" data-num="8">8</button><button class="key-btn" data-num="9">9</button>
-      <button class="key-btn empty"></button><button class="key-btn" data-num="0">0</button><button class="key-btn action" id="delBtn">⌫</button>
-    </div>
-    <div id="pinHint" class="pin-hint">تلميح: 1207</div>
   </div>
 
   <main id="mainContent" class="main-content">
@@ -195,10 +227,10 @@
 
     <section class="card">
       <h2 class="section-title">رسالة ليكي 💌</h2>
-      <div class="message-box">مع بداية سنة 2027، حبيت أقولك شكرًا على كل ضحكة وكل لحظة حلوة جمعناها سوا.</div>
+      <div class="message-box">من يوم 26 أكتوبر 2025 وحياتي بقى ليها معنى مختلف، ومع بداية 2027 بتمنالك سنين كلها نور وفرحة ونجاح وإحنا سوا.</div>
     </section>
 
-    <!-- ألبوم الـ 12 شهر: يدعم Photo 1.jpg و photo1.jpg وجميع الامتدادات + معاينة فورية -->
+    <!-- ألبوم 12 شهر ذكي + معاينة فورية -->
     <section class="card" id="monthsAlbum">
       <h2 class="section-title">ذكرياتنا في 12 شهر 📸</h2>
 
@@ -225,7 +257,7 @@
           <div class="slide" data-month="يوليو" data-quote="كل خطوة في طريقي بتخف أول ما أفتكر إنك في ضهري."><img alt="يوليو"></div>
           <div class="slide" data-month="أغسطس" data-quote="لو الأيام كلها تتعاد، أختار اللحظة دي ألف مرة."><img alt="أغسطس"></div>
           <div class="slide" data-month="سبتمبر" data-quote="بين كل الزحمة دي، صوتك هو المكان الوحيد اللي برتاح فيه."><img alt="سبتمبر"></div>
-          <div class="slide" data-month="أكتوبر" data-quote="كبرت أحلامي من يوم ما بقيتي جزء من كل خطوة بعملها."><img alt="أكتوبر"></div>
+          <div class="slide" data-month="أكتوبر" data-quote="أكتوبر ليه مكانة خاصة في قلبي من يوم ما اعترفتلك بحبي."><img alt="أكتوبر"></div>
           <div class="slide" data-month="نوفمبر" data-quote="شكراً إنك دايماً بتعرفي ترجعيلي ابتسامتي حتى في أصعب يوم."><img alt="نوفمبر"></div>
           <div class="slide" data-month="ديسمبر" data-quote="قفلنا السنة بحب، وداخلين 2027 وإحنا أقوى وأقرب لبعض."><img alt="ديسمبر"></div>
         </div>
@@ -252,7 +284,7 @@
       <h2 class="section-title">أغنيتنا 🎵</h2>
       <div class="player">
         <div class="disc-wrap"><div class="disc" id="disc"></div></div>
-        <div class="song-info"><div class="song-title" id="songTitle">اسم الأغنية</div><div class="song-artist" id="songArtist">المطرب</div></div>
+        <div class="song-info"><div class="song-title" id="songTitle">أغنيتنا المفضلة</div><div class="song-artist" id="songArtist">اضغطي تشغيل</div></div>
         <div class="progress-wrap" id="progressWrap"><div class="progress-bar" id="progressBar"></div></div>
         <div class="time-row"><span id="curTime">0:00</span><span id="durTime">0:00</span></div>
         <button class="play-btn" id="playBtn">▶</button>
@@ -265,18 +297,51 @@
 
   <script>
     const CONFIG = {
-      pin: "1207",
-      pinHint: "تلميح: 1207",
-      startDate: "2024-07-12T00:00:00",
-      startDateLabel: "من يوم 12 يوليو 2024",
-      songTitle: "أغنيتنا المفضلة",
-      songArtist: "اضغطي تشغيل"
+      confessionDate: "26/10/2025",
+      startDate: "2025-10-26T00:00:00",
+      startDateLabel: "من يوم 26 أكتوبر 2025"
     };
-    document.getElementById("pinHint").textContent = CONFIG.pinHint;
     document.getElementById("startDateText").textContent = CONFIG.startDateLabel;
-    document.getElementById("songTitle").textContent = CONFIG.songTitle;
-    document.getElementById("songArtist").textContent = CONFIG.songArtist;
 
+    // توحيد إدخال التاريخ (يقبل 26/10/2025 أو 26-10-2025 أو 26102025)
+    function normalizeDateInput(val) {
+      const digits = (val || "").replace(/\D/g, "");
+      if (digits.length === 8) {
+        return `${digits.slice(0, 2)}/${digits.slice(2, 4)}/${digits.slice(4, 8)}`;
+      }
+      return (val || "").trim().replace(/[-.]/g, "/");
+    }
+
+    const passInput = document.getElementById("passInput");
+    const unlockBtn = document.getElementById("unlockBtn");
+    const lockScreen = document.getElementById("lockScreen");
+    const mainContent = document.getElementById("mainContent");
+    const audioFab = document.getElementById("audioFab");
+    const bgAudio = document.getElementById("bgAudio");
+
+    function verifyPassword() {
+      const normalized = normalizeDateInput(passInput.value);
+      if (normalized === CONFIG.confessionDate) {
+        lockScreen.classList.add("hidden");
+        mainContent.classList.add("visible");
+        audioFab.style.display = "flex";
+        triggerCelebration();
+        initHeartGame();
+        renderAlbumState(false);
+        bgAudio.play().then(() => setPlayingState(true)).catch(() => {});
+      } else {
+        passInput.classList.remove("shake");
+        void passInput.offsetWidth;
+        passInput.classList.add("shake");
+      }
+    }
+
+    unlockBtn.addEventListener("click", verifyPassword);
+    passInput.addEventListener("keydown", (e) => {
+      if (e.key === "Enter") verifyPassword();
+    });
+
+    // خلفية النجوم والألعاب النارية
     const bgCanvas = document.getElementById("bgCanvas"), bgCtx = bgCanvas.getContext("2d");
     const fwCanvas = document.getElementById("fwCanvas"), fwCtx = fwCanvas.getContext("2d");
     let stars = [], particles = [], fwActive = false;
@@ -284,7 +349,7 @@
     function resizeCanvases() {
       bgCanvas.width = fwCanvas.width = window.innerWidth;
       bgCanvas.height = fwCanvas.height = window.innerHeight;
-      stars = Array.from({ length: 110 }, () => ({
+      stars = Array.from({ length: 120 }, () => ({
         x: Math.random() * bgCanvas.width, y: Math.random() * bgCanvas.height,
         r: Math.random() * 1.6 + 0.3, a: Math.random(),
         d: (Math.random() * 0.015 + 0.005) * (Math.random() < 0.5 ? 1 : -1)
@@ -301,15 +366,15 @@
     }
     function launchFirework(x, y) {
       const colors = ["#f5c96b", "#ff6b9d", "#72efdd", "#ffffff", "#ffb703"], color = colors[Math.floor(Math.random() * colors.length)];
-      for (let i = 0; i < 42; i++) {
-        const angle = (Math.PI * 2 * i) / 42 + Math.random() * 0.2, speed = Math.random() * 3.8 + 1.2;
+      for (let i = 0; i < 45; i++) {
+        const angle = (Math.PI * 2 * i) / 45 + Math.random() * 0.2, speed = Math.random() * 4 + 1.2;
         particles.push({ x, y, vx: Math.cos(angle) * speed, vy: Math.sin(angle) * speed, alpha: 1, color, r: Math.random() * 2 + 1 });
       }
     }
     function loopFireworks() {
       fwCtx.clearRect(0, 0, fwCanvas.width, fwCanvas.height);
       for (let i = particles.length - 1; i >= 0; i--) {
-        const p = particles[i]; p.x += p.vx; p.y += p.vy; p.vy += 0.04; p.alpha -= 0.016;
+        const p = particles[i]; p.x += p.vx; p.y += p.vy; p.vy += 0.04; p.alpha -= 0.015;
         if (p.alpha <= 0) { particles.splice(i, 1); continue; }
         fwCtx.globalAlpha = p.alpha; fwCtx.fillStyle = p.color; fwCtx.beginPath(); fwCtx.arc(p.x, p.y, p.r, 0, Math.PI * 2); fwCtx.fill();
       }
@@ -317,29 +382,12 @@
     }
     function triggerCelebration() {
       if (fwActive) return; fwActive = true;
-      for (let i = 0; i < 5; i++) setTimeout(() => launchFirework(Math.random() * fwCanvas.width * 0.8 + fwCanvas.width * 0.1, Math.random() * fwCanvas.height * 0.4 + fwCanvas.height * 0.12), i * 320);
+      for (let i = 0; i < 6; i++) setTimeout(() => launchFirework(Math.random() * fwCanvas.width * 0.8 + fwCanvas.width * 0.1, Math.random() * fwCanvas.height * 0.4 + fwCanvas.height * 0.12), i * 300);
       setInterval(() => { if (Math.random() < 0.45) launchFirework(Math.random() * fwCanvas.width * 0.8 + fwCanvas.width * 0.1, Math.random() * fwCanvas.height * 0.35 + fwCanvas.height * 0.08); }, 2400);
     }
     window.addEventListener("resize", resizeCanvases); resizeCanvases(); drawStars(); loopFireworks();
 
-    let inputPin = "";
-    const pinDots = document.querySelectorAll(".pin-dot"), pinDotsWrap = document.getElementById("pinDots");
-    const lockScreen = document.getElementById("lockScreen"), mainContent = document.getElementById("mainContent");
-    const audioFab = document.getElementById("audioFab"), bgAudio = document.getElementById("bgAudio");
-    const updateDots = () => pinDots.forEach((d, i) => d.classList.toggle("filled", i < inputPin.length));
-    function unlock() {
-      lockScreen.classList.add("hidden"); mainContent.classList.add("visible"); audioFab.style.display = "flex";
-      triggerCelebration(); initHeartGame(); renderAlbumState(false); bgAudio.play().then(() => setPlayingState(true)).catch(() => {});
-    }
-    document.querySelectorAll(".key-btn[data-num]").forEach(btn => btn.addEventListener("click", () => {
-      if (inputPin.length >= 4) return; inputPin += btn.dataset.num; updateDots();
-      if (inputPin.length === 4) {
-        if (inputPin === CONFIG.pin) setTimeout(unlock, 180);
-        else { pinDotsWrap.classList.add("shake"); setTimeout(() => { pinDotsWrap.classList.remove("shake"); inputPin = ""; updateDots(); }, 380); }
-      }
-    }));
-    document.getElementById("delBtn").addEventListener("click", () => { inputPin = inputPin.slice(0, -1); updateDots(); });
-
+    // العداد الحي
     const startMs = new Date(CONFIG.startDate).getTime();
     function updateCounter() {
       const diff = Math.max(0, Date.now() - startMs);
@@ -350,64 +398,57 @@
     }
     updateCounter(); setInterval(updateCounter, 1000);
 
-    // تحميل صور الـ 12 شهر بترتيب صحيح (يربط error قبل تعيين src لتفادي سباق التحميل)
+    // ألبوم الصور الذكي مع فحص وجود الملف فعلياً عبر fetch/HEAD لتجنب مشاكل case-sensitivity
     const swipeTrack = document.getElementById("swipeTrack"), swipeViewport = document.getElementById("swipeViewport");
     const slides = Array.from(swipeTrack.querySelectorAll(".slide"));
     const albumDots = document.getElementById("albumDots"), albumMonthBadge = document.getElementById("albumMonthBadge");
     const albumCounter = document.getElementById("albumCounter"), loveQuoteBox = document.getElementById("loveQuoteBox");
     const loveQuoteMonth = document.getElementById("loveQuoteMonth"), loveQuoteText = document.getElementById("loveQuoteText");
 
-    slides.forEach((slide, idx) => {
-      const img = slide.querySelector("img");
+    async function probeImage(url) {
+      try {
+        const res = await fetch(url, { cache: "no-store" });
+        if (!res.ok) return false;
+        const type = (res.headers.get("content-type") || "").toLowerCase();
+        return type.startsWith("image/") || type === "";
+      } catch {
+        return false;
+      }
+    }
+
+    async function resolveSlideImage(slide, idx) {
       const n = idx + 1;
       const month = slide.dataset.month;
       const bases = [`Photo ${n}`, `Photo${n}`, `photo ${n}`, `photo${n}`, `photo_${n}`, `photo-${n}`];
       const exts = ["jpg", "jpeg", "png", "webp", "JPG", "JPEG", "PNG", "WEBP"];
       const candidates = [];
-      for (const b of bases) for (const ext of exts) candidates.push(`${b}.${ext}`);
+      for (const b of bases) for (const ext of exts) candidates.push(encodeURI(`${b}.${ext}`));
 
-      let attempt = 0;
-
-      function showMissingPlaceholder() {
-        slide.style.display = "flex";
-        slide.style.alignItems = "center";
-        slide.style.justifyContent = "center";
-        slide.innerHTML = `
-          <div style="text-align:center; padding:20px; color:#ffe7a8;">
-            <div style="font-size:20px; font-weight:800; margin-bottom:6px;">${month}</div>
-            <div style="font-size:13px; color:#aeb6d4;">ارفع Photo ${n}.jpg أو photo${n}.jpg بجانب index.html</div>
-          </div>
-        `;
-      }
-
-      function tryNextSource() {
-        if (attempt < candidates.length) {
-          img.src = encodeURI(candidates[attempt++]);
-        } else {
-          img.removeEventListener("error", tryNextSource);
-          showMissingPlaceholder();
+      for (const url of candidates) {
+        if (await probeImage(url)) {
+          slide.innerHTML = `<img src="${url}" alt="${month}" loading="eager">`;
+          return;
         }
       }
 
-      img.addEventListener("error", tryNextSource);
-      img.addEventListener("load", () => {
-        img.removeEventListener("error", tryNextSource);
-      }, { once: true });
+      slide.innerHTML = `
+        <div style="text-align:center; padding:20px; color:#ffe7a8;">
+          <div style="font-size:20px; font-weight:800; margin-bottom:6px;">${month}</div>
+          <div style="font-size:13px; color:#aeb6d4;">ارفع Photo ${n}.jpg بجانب index.html</div>
+        </div>
+      `;
+    }
 
-      tryNextSource();
-    });
+    slides.forEach((slide, idx) => resolveSlideImage(slide, idx));
 
     const localInput = document.getElementById("localPhotosInput");
     if (localInput) {
       localInput.addEventListener("change", (e) => {
         const files = Array.from(e.target.files || []).slice(0, 12);
         files.forEach((file, idx) => {
-          const url = URL.createObjectURL(file);
           const slide = slides[idx];
           if (!slide) return;
-          slide.style.display = "";
-          slide.style.alignItems = "";
-          slide.style.justifyContent = "";
+          const url = URL.createObjectURL(file);
           slide.innerHTML = `<img src="${url}" alt="${slide.dataset.month}">`;
         });
         renderAlbumState(false);
@@ -453,6 +494,7 @@
     window.addEventListener("resize", () => renderAlbumState(false));
     renderAlbumState(false);
 
+    // لعبة النجوم
     const heartCanvas = document.getElementById("heartCanvas"), hCtx = heartCanvas.getContext("2d"), heartResult = document.getElementById("heartResult");
     const heartRel = [[0.5,0.3],[0.64,0.18],[0.8,0.25],[0.84,0.44],[0.72,0.63],[0.5,0.82],[0.28,0.63],[0.16,0.44],[0.2,0.25],[0.36,0.18]];
     let connected = [];
@@ -481,6 +523,7 @@
     });
     document.getElementById("resetHeart").addEventListener("click", initHeartGame);
 
+    // مشغل الأغنية
     const playBtn = document.getElementById("playBtn"), disc = document.getElementById("disc"), progressBar = document.getElementById("progressBar"), progressWrap = document.getElementById("progressWrap"), curTime = document.getElementById("curTime"), durTime = document.getElementById("durTime");
     const fmtTime = (s) => !isFinite(s) ? "0:00" : `${Math.floor(s/60)}:${String(Math.floor(s%60)).padStart(2,"0")}`;
     const setPlayingState = (p) => { playBtn.textContent = p ? "⏸" : "▶"; disc.classList.toggle("playing", p); audioFab.textContent = p ? "🔊" : "🔇"; };
